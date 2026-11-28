@@ -149,9 +149,21 @@ GRID = [
     },
 ]
 
-ALSO = ("Brent crude nears $97 as Gulf attacks widen supply fears  •  "
-        "Mexico complains to Washington over a DEA tip line  •  SAP "
-        "confirms a security incident; says no customer data was accessed")
+ALSO = ("Brent crude nears $97  •  Mexico complains over a DEA tip line  •  "
+        "SAP confirms a security incident")
+
+# Four more stories in brief, to widen the day's coverage without
+# shrinking the main stories: each is one bold lead plus one clause.
+MORE = [
+    ("NEW ZEALAND — ELECTION",
+     "Luxon's coalition wins 65 of 130 seats, one short."),
+    ("CHINA — MARKETS",
+     "Shares jump 4.2%, biggest daily rise in two years."),
+    ("KUWAIT — DRONE STRIKE",
+     "Two Italian technicians killed; Iran blamed."),
+    ("TECH — EXPORT RULES",
+     "Nvidia halts AI shipments to four SE Asian nations."),
+]
 
 FOOTER = ("Sources: US Central Command, Reuters, Associated Press, BBC, "
           "Census Bureau  •  27 November 2026")
@@ -161,23 +173,23 @@ def draw_page():
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     x0 = MARGIN
-    y = 34
+    y = 30
 
     # Masthead.
-    mast = font(SERIF_BLACK, 60)
+    mast = font(SERIF_BLACK, 56)
     d.text((x0, y), "THE WORLD IN ONE PAGE", font=mast, fill=INK)
-    y += 78
+    y += 72
     y = rule(d, x0, y, CONTENT, weight=4, fill=INK)
-    y += 12
+    y += 10
 
     # Dateline band: the day, impossible to miss.
-    band_h = 46
+    band_h = 44
     d.rectangle([x0, y, x0 + CONTENT, y + band_h], fill=RED)
     date_face = font(SANS_BOLD, 27)
     d.text((x0 + 14, y + 9), "FRIDAY, 27 NOVEMBER 2026", font=date_face,
            fill=(255, 255, 255))
     tag_face = font(SANS_BOLD, 18)
-    tag = "SIX STORIES THAT DEFINED THE DAY"
+    tag = "TEN STORIES THAT DEFINED THE DAY"
     d.text((x0 + CONTENT - 14 - tag_face.getlength(tag), y + 13), tag,
            font=tag_face, fill=(255, 235, 225))
     y += band_h + 16
@@ -192,10 +204,10 @@ def draw_page():
     cy = panel_y0 + pad
     cy = kicker(probe, panel_x0 + pad, cy, LEAD["kicker"], size=20)
     cy, _ = headline(probe, panel_x0 + pad, cy, LEAD["head"], inner_w,
-                      size=50, leading=58)
+                      size=48, leading=56)
     cy += 8
     cy = body(probe, panel_x0 + pad, cy, LEAD["body"], inner_w,
-              size=21, leading=28, max_lines=3)
+              size=21, leading=27, max_lines=3)
     panel_y1 = cy + pad
     d.rectangle([panel_x0, panel_y0, panel_x1, panel_y1], fill=PANEL)
     d.rectangle([panel_x0, panel_y0, panel_x1, panel_y1], outline=LINE,
@@ -203,18 +215,18 @@ def draw_page():
     cy = panel_y0 + pad
     cy = kicker(d, panel_x0 + pad, cy, LEAD["kicker"], size=20)
     cy, _ = headline(d, panel_x0 + pad, cy, LEAD["head"], inner_w,
-                      size=50, leading=58)
+                      size=48, leading=56)
     cy += 8
     cy = body(d, panel_x0 + pad, cy, LEAD["body"], inner_w,
-              size=21, leading=28, max_lines=3)
-    y = panel_y1 + 18
+              size=21, leading=27, max_lines=3)
+    y = panel_y1 + 14
     y = rule(d, x0, y, CONTENT, weight=2)
-    y += 16
+    y += 12
 
     # Two-by-two grid.
     gutter = 28
     col_w = (CONTENT - gutter) // 2
-    row_h = 196
+    row_h = 176
     for i, story in enumerate(GRID):
         gx = x0 + (i % 2) * (col_w + gutter)
         gy = y + (i // 2) * row_h
@@ -229,12 +241,25 @@ def draw_page():
                     gx + col_w + gutter // 2, gy + row_h - 16], fill=LINE)
     y += 2 * row_h + 4
     y = rule(d, x0, y, CONTENT, weight=2)
-    y += 12
+    y += 10
+
+    # More in brief: four extra stories, two columns; kicker on its own
+    # line so nothing collides across the gutter.
+    more_kick = font(SANS_BOLD, 16)
+    more_text = font(SANS, 16)
+    for i, (kick, text) in enumerate(MORE):
+        gx = x0 + (i % 2) * (col_w + gutter)
+        gy = y + (i // 2) * 42
+        d.text((gx, gy), kick, font=more_kick, fill=RED)
+        d.text((gx, gy + 21), text, font=more_text, fill=INK)
+    y += 2 * 42 + 2
+    y = rule(d, x0, y, CONTENT, weight=2)
+    y += 10
 
     # Briefs strip.
     also_face = font(SANS, 18)
     also_lines = wrap("ALSO:  " + ALSO, also_face, CONTENT)
-    y = block(d, x0, y, also_lines, also_face, INK, 24)
+    y = block(d, x0, y, also_lines, also_face, INK, 22)
     y += 6
     y = rule(d, x0, y, CONTENT, weight=2)
     y += 10

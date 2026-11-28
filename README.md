@@ -30,8 +30,11 @@ copies it to the output directory. Two renders are byte-identical.
 5. **Weather — US East Coast.** A Thanksgiving storm brought high
    winds and flooding; more than 800,000 customers lost power.
 
-Also in the strip: Brent crude nears $97 as Gulf attacks widen supply
-fears; Mexico complains to Washington over a DEA tip line; SAP confirms
-a security incident and says no customer data was accessed.
+Also in the strip: Brent crude nears $97; Mexico complains to Washington
+over a DEA tip line; SAP confirms a security incident.
+
+More in brief: New Zealand's coalition wins 65 of 130 seats, one short;
+Chinese shares jump 4.2%; two Italian technicians killed in a Kuwait
+drone strike; Nvidia halts AI shipments to four Southeast Asian nations.
 
 Sources: US Central Command, Reuters, Associated Press, BBC, Census Bureau.
